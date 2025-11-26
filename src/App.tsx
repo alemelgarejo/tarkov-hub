@@ -61,15 +61,15 @@ function App() {
       <div className="relative z-10">
         {/* Header - Tarkov Style */}
         <header className="bg-tarkov-bg-secondary border-b-2 border-tarkov-accent-primary sticky top-0 z-50 shadow-tarkov-lg">
-          <div className="container mx-auto px-6 py-3">
+          <div className="container mx-auto px-8 py-5">
             <div className="flex items-center justify-between">
               {/* Logo Section */}
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-tarkov-accent-primary flex items-center justify-center font-tarkov text-tarkov-bg-primary text-xl border-2 border-tarkov-bg-primary">
+                <div className="w-12 h-12 bg-tarkov-accent-primary flex items-center justify-center font-tarkov text-tarkov-bg-primary text-xl border-2 border-tarkov-bg-primary">
                   T
                 </div>
                 <div>
-                  <h1 className="text-2xl font-tarkov tracking-wider text-tarkov-accent-tan tarkov-text-glow">
+                  <h1 className="text-3xl font-tarkov tracking-wider text-tarkov-accent-tan tarkov-text-glow mb-1">
                     TARKOV HUB
                   </h1>
                   <p className="text-xs text-tarkov-text-secondary tracking-widest">
@@ -80,11 +80,11 @@ function App() {
 
               {/* Status Indicators */}
               <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2 px-3 py-1 bg-tarkov-bg-tertiary border border-tarkov-border">
+                <div className="flex items-center gap-2 px-4 py-2 bg-tarkov-bg-tertiary border border-tarkov-border">
                   <div className="w-2 h-2 bg-tarkov-status-success rounded-full animate-pulse"></div>
                   <span className="text-xs text-tarkov-text-secondary">ONLINE</span>
                 </div>
-                <button className="px-4 py-2 bg-tarkov-bg-tertiary border border-tarkov-border hover:border-tarkov-accent-primary hover:bg-tarkov-bg-hover transition-all text-tarkov-text-primary text-sm font-bold tracking-wider">
+                <button className="px-5 py-2.5 bg-tarkov-bg-tertiary border border-tarkov-border hover:border-tarkov-accent-primary hover:bg-tarkov-bg-hover transition-all text-tarkov-text-primary text-sm font-bold tracking-wider">
                   ⚙ SETTINGS
                 </button>
               </div>
@@ -94,13 +94,13 @@ function App() {
 
         {/* Navigation - Military Style Tabs */}
         <nav className="bg-tarkov-bg-secondary border-b border-tarkov-border shadow-tarkov-inner">
-          <div className="container mx-auto px-6">
-            <div className="flex gap-1 overflow-x-auto py-2">
+          <div className="container mx-auto px-8">
+            <div className="flex gap-2 overflow-x-auto py-3">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-6 py-3 font-bold text-sm tracking-wider transition-all whitespace-nowrap border-2 ${
+                  className={`px-8 py-3.5 font-bold text-sm tracking-wider transition-all whitespace-nowrap border-2 ${
                     activeTab === tab.id
                       ? "bg-tarkov-accent-primary text-tarkov-bg-primary border-tarkov-accent-tan shadow-tarkov-glow"
                       : "bg-tarkov-bg-tertiary text-tarkov-text-secondary border-tarkov-border hover:border-tarkov-accent-secondary hover:text-tarkov-text-primary"
@@ -114,20 +114,20 @@ function App() {
         </nav>
 
         {/* Main Content */}
-        <main className="container mx-auto px-6 py-8">
+        <main className="container mx-auto px-8 py-12">
           {activeTab === "home" && (
-            <div className="space-y-8">
+            <div className="space-y-10 max-w-7xl mx-auto">
               {/* Hero Section */}
-              <div className="border-2 border-tarkov-accent-primary bg-tarkov-bg-secondary p-8 shadow-tarkov-lg">
-                <div className="border-l-4 border-tarkov-accent-tan pl-6">
-                  <h2 className="text-4xl font-tarkov tracking-wider mb-2 text-tarkov-accent-tan tarkov-text-glow">
+              <div className="border-2 border-tarkov-accent-primary bg-tarkov-bg-secondary p-10 shadow-tarkov-lg">
+                <div className="border-l-4 border-tarkov-accent-tan pl-8">
+                  <h2 className="text-5xl font-tarkov tracking-wider mb-4 text-tarkov-accent-tan tarkov-text-glow">
                     INTELLIGENCE CENTER
                   </h2>
-                  <p className="text-tarkov-text-secondary text-lg tracking-wide uppercase">
+                  <p className="text-tarkov-text-secondary text-xl tracking-wide uppercase mb-6">
                     Centralized tactical information system for operators
                   </p>
-                  <div className="mt-4 flex items-center gap-4 text-sm">
-                    <span className="px-3 py-1 bg-tarkov-bg-primary border border-tarkov-status-warning text-tarkov-status-warning">
+                  <div className="mt-6 flex items-center gap-4 text-sm flex-wrap">
+                    <span className="px-4 py-2 bg-tarkov-bg-primary border border-tarkov-status-warning text-tarkov-status-warning">
                       ⚠ VERSION 0.1.0 - ALPHA
                     </span>
                     <span className="text-tarkov-text-muted">
@@ -138,24 +138,24 @@ function App() {
               </div>
 
               {/* Features Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {features.map((feature, idx) => (
                   <div
                     key={idx}
                     className="bg-tarkov-bg-secondary border-2 border-tarkov-border hover:border-tarkov-accent-primary transition-all cursor-pointer group shadow-tarkov"
                   >
-                    <div className="border-b-2 border-tarkov-border bg-tarkov-bg-tertiary px-4 py-2 flex items-center justify-between">
+                    <div className="border-b-2 border-tarkov-border bg-tarkov-bg-tertiary px-5 py-3 flex items-center justify-between gap-3">
                       <span className="font-tarkov text-sm text-tarkov-accent-tan">{feature.icon} {feature.title}</span>
-                      <span className="text-xs px-2 py-1 bg-tarkov-bg-primary text-tarkov-text-muted border border-tarkov-border">
+                      <span className="text-xs px-3 py-1 bg-tarkov-bg-primary text-tarkov-text-muted border border-tarkov-border whitespace-nowrap">
                         {feature.status}
                       </span>
                     </div>
-                    <div className="p-4">
-                      <p className="text-sm text-tarkov-text-secondary leading-relaxed normal-case">
+                    <div className="p-6">
+                      <p className="text-sm text-tarkov-text-secondary leading-relaxed normal-case mb-4">
                         {feature.description}
                       </p>
-                      <div className="mt-4 pt-3 border-t border-tarkov-border">
-                        <button className="text-xs text-tarkov-accent-primary hover:text-tarkov-accent-tan transition-colors">
+                      <div className="pt-4 border-t border-tarkov-border">
+                        <button className="text-xs text-tarkov-accent-primary hover:text-tarkov-accent-tan transition-colors font-bold">
                           → ACCESS MODULE
                         </button>
                       </div>
@@ -165,14 +165,14 @@ function App() {
               </div>
 
               {/* Status Banner */}
-              <div className="border-2 border-tarkov-status-warning bg-tarkov-bg-secondary p-6 shadow-tarkov">
-                <div className="flex items-start gap-4">
-                  <div className="text-3xl text-tarkov-status-warning">⚠</div>
+              <div className="border-2 border-tarkov-status-warning bg-tarkov-bg-secondary p-8 shadow-tarkov">
+                <div className="flex items-start gap-6">
+                  <div className="text-4xl text-tarkov-status-warning flex-shrink-0">⚠</div>
                   <div>
-                    <h3 className="text-lg font-bold text-tarkov-status-warning mb-2">
+                    <h3 className="text-xl font-bold text-tarkov-status-warning mb-3">
                       SYSTEM STATUS: DEVELOPMENT PHASE
                     </h3>
-                    <p className="text-tarkov-text-secondary text-sm normal-case">
+                    <p className="text-tarkov-text-secondary text-sm normal-case leading-relaxed">
                       All modules are currently under development. Features will be deployed progressively according to operational timeline. 
                       Refer to development documentation for detailed deployment schedule.
                     </p>
@@ -181,17 +181,17 @@ function App() {
               </div>
 
               {/* Info Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-tarkov-bg-secondary border border-tarkov-border p-4">
-                  <div className="text-2xl font-tarkov text-tarkov-accent-primary mb-2">8</div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="bg-tarkov-bg-secondary border border-tarkov-border p-6">
+                  <div className="text-3xl font-tarkov text-tarkov-accent-primary mb-3">8</div>
                   <div className="text-sm text-tarkov-text-secondary">MODULES PLANNED</div>
                 </div>
-                <div className="bg-tarkov-bg-secondary border border-tarkov-border p-4">
-                  <div className="text-2xl font-tarkov text-tarkov-accent-primary mb-2">10</div>
+                <div className="bg-tarkov-bg-secondary border border-tarkov-border p-6">
+                  <div className="text-3xl font-tarkov text-tarkov-accent-primary mb-3">10</div>
                   <div className="text-sm text-tarkov-text-secondary">DEVELOPMENT PHASES</div>
                 </div>
-                <div className="bg-tarkov-bg-secondary border border-tarkov-border p-4">
-                  <div className="text-2xl font-tarkov text-tarkov-accent-primary mb-2">∞</div>
+                <div className="bg-tarkov-bg-secondary border border-tarkov-border p-6">
+                  <div className="text-3xl font-tarkov text-tarkov-accent-primary mb-3">∞</div>
                   <div className="text-sm text-tarkov-text-secondary">TACTICAL DATA POINTS</div>
                 </div>
               </div>
@@ -199,17 +199,17 @@ function App() {
           )}
 
           {activeTab !== "home" && (
-            <div className="text-center py-20 border-2 border-tarkov-border bg-tarkov-bg-secondary">
-              <div className="max-w-2xl mx-auto">
-                <div className="text-6xl text-tarkov-accent-primary mb-4">▣</div>
-                <h2 className="text-3xl font-tarkov tracking-wider mb-4 text-tarkov-accent-tan">
+            <div className="text-center py-24 border-2 border-tarkov-border bg-tarkov-bg-secondary max-w-4xl mx-auto">
+              <div className="px-12 py-8">
+                <div className="text-7xl text-tarkov-accent-primary mb-8">▣</div>
+                <h2 className="text-4xl font-tarkov tracking-wider mb-6 text-tarkov-accent-tan">
                   {activeTab.toUpperCase()} MODULE
                 </h2>
-                <p className="text-tarkov-text-secondary mb-8">
+                <p className="text-tarkov-text-secondary mb-10 text-lg">
                   THIS MODULE IS CURRENTLY UNDER DEVELOPMENT
                 </p>
-                <div className="inline-block px-6 py-3 border-2 border-tarkov-status-warning bg-tarkov-bg-primary">
-                  <span className="text-tarkov-status-warning font-bold">⚠ STATUS: NOT DEPLOYED</span>
+                <div className="inline-block px-8 py-4 border-2 border-tarkov-status-warning bg-tarkov-bg-primary">
+                  <span className="text-tarkov-status-warning font-bold text-sm">⚠ STATUS: NOT DEPLOYED</span>
                 </div>
               </div>
             </div>
@@ -217,18 +217,18 @@ function App() {
         </main>
 
         {/* Footer */}
-        <footer className="bg-tarkov-bg-secondary border-t-2 border-tarkov-accent-secondary mt-16">
-          <div className="container mx-auto px-6 py-6">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+        <footer className="bg-tarkov-bg-secondary border-t-2 border-tarkov-accent-secondary mt-20">
+          <div className="container mx-auto px-8 py-8">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-6">
               <div className="text-center md:text-left">
-                <p className="text-tarkov-text-secondary text-sm">
+                <p className="text-tarkov-text-secondary text-sm mb-2">
                   TARKOV HUB v0.1.0 // UNOFFICIAL INTELLIGENCE DATABASE
                 </p>
-                <p className="text-tarkov-text-muted text-xs mt-1">
+                <p className="text-tarkov-text-muted text-xs">
                   NOT AFFILIATED WITH BATTLESTATE GAMES
                 </p>
               </div>
-              <div className="flex items-center gap-2 px-4 py-2 border border-tarkov-border bg-tarkov-bg-primary">
+              <div className="flex items-center gap-3 px-5 py-3 border border-tarkov-border bg-tarkov-bg-primary">
                 <span className="text-xs text-tarkov-text-muted">POWERED BY</span>
                 <span className="text-xs font-bold text-tarkov-accent-primary">TAURI + RUST</span>
               </div>
